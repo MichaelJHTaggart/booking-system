@@ -1,0 +1,41 @@
+name = "booking-api"
+main = "workers/api.js"
+compatibility_date = "2024-01-01"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "bookings"
+database_id = "YOUR_DATABASE_ID_HERE"
+
+# KV Namespaces
+[[kv_namespaces]]
+binding = "CACHE"
+id = "YOUR_KV_NAMESPACE_ID_HERE"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_SESSIONS_KV_ID_HERE"
+
+# Queue for async tasks
+[[queues.producers]]
+binding = "BOOKING_QUEUE"
+queue = "booking-tasks"
+
+[[queues.consumers]]
+queue = "booking-tasks"
+max_batch_size = 10
+max_batch_timeout = 30
+
+# Environment variables (update these!)
+[vars]
+STRIPE_PUBLISHABLE_KEY = "pk_test_YOUR_KEY_HERE"
+GOOGLE_CALENDAR_ID = "YOUR_CALENDAR_ID_HERE"
+FRONTEND_URL = "http://localhost:8788"
+
+# Secrets (add via wrangler secret put COMMAND)
+# STRIPE_SECRET_KEY
+# STRIPE_WEBHOOK_SECRET
+# GOOGLE_CLIENT_ID
+# GOOGLE_CLIENT_SECRET
+# GOOGLE_REFRESH_TOKEN

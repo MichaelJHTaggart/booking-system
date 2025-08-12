@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Book a Service</h1>
+        </header>
+        
+        <main>
+            <!-- Step 1: Products -->
+            <section id="products-section" class="step active">
+                <h2>Select a Service</h2>
+                <div id="products-container" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+            
+            <!-- Step 2: Calendar -->
+            <section id="calendar-section" class="step">
+                <h2>Select Date & Time</h2>
+                <div id="calendar-container">
+                    <div id="date-picker"></div>
+                    <div id="time-slots"></div>
+                </div>
+                <button id="back-to-products" class="btn-secondary">Back</button>
+                <button id="confirm-booking" class="btn-primary" disabled>Continue to Payment</button>
+            </section>
+            
+            <!-- Step 3: Loading -->
+            <section id="loading-section" class="step">
+                <div class="loader"></div>
+                <p>Preparing checkout...</p>
+            </section>
+        </main>
+    </div>
+    
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="/js/app.js" type="module"></script>
+</body>
+</html>
